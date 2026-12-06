@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gpm-store",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "html_handling": "none",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "vars": {
+    "ALLOW_COD": "true",
+  },
+  "env": {
+    "staging": {
+      "name": "gpm-store-staging",
+      "vars": {
+        "ALLOW_COD": "true",
+      },
+    },
+    "production": {
+      "name": "gpm-store",
+      "workers_dev": true,
+      "routes": [
+        {
+          "pattern": "gpmbags.online/*",
+          "zone_id": "055c203c5ceea3bc63862c8b49a7b9bc",
+        },
+      ],
+      "vars": {
+        "ALLOW_COD": "true",
+      },
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "13fb374d8ee44ed2b3a0efddcc858a3f",
+        },
+      ],
+    },
+  },
+}

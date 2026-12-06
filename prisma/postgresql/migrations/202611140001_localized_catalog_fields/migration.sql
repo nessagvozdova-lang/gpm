@@ -1,0 +1,15 @@
+ALTER TABLE "Product" ADD COLUMN "materialRu" TEXT;
+ALTER TABLE "Product" ADD COLUMN "materialRo" TEXT;
+ALTER TABLE "Product" ADD COLUMN "materialEn" TEXT;
+ALTER TABLE "Product" ADD COLUMN "dimensionsRu" TEXT;
+ALTER TABLE "Product" ADD COLUMN "dimensionsRo" TEXT;
+ALTER TABLE "Product" ADD COLUMN "dimensionsEn" TEXT;
+ALTER TABLE "ProductVariant" ADD COLUMN "colorRu" TEXT;
+ALTER TABLE "ProductVariant" ADD COLUMN "colorRo" TEXT;
+ALTER TABLE "ProductVariant" ADD COLUMN "colorEn" TEXT;
+ALTER TABLE "ProductVariant" ADD COLUMN "sizeRu" TEXT;
+ALTER TABLE "ProductVariant" ADD COLUMN "sizeRo" TEXT;
+ALTER TABLE "ProductVariant" ADD COLUMN "sizeEn" TEXT;
+ALTER TABLE "ProductImage" ADD COLUMN "altRu" TEXT;
+ALTER TABLE "ProductImage" ADD COLUMN "altRo" TEXT;
+ALTER TABLE "ProductImage" ADD COLUMN "altEn" TEXT;

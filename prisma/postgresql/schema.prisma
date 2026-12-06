@@ -1,0 +1,239 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model User {
+ id String @id @default(cuid())
+ email String @unique
+ name String
+ supabaseId String? @unique
+ role String @default("CUSTOMER")
+ createdAt DateTime @default(now())
+ addresses Address[]
+ orders Order[]
+ wishlist Wishlist[]
+ reviews Review[]
+}
+model Category {
+ id String @id @default(cuid())
+ slug String @unique
+ name String
+ nameRu String?
+ nameRo String?
+ nameEn String?
+ image String
+ products Product[]
+ additionalProducts Product[] @relation("ProductCategories")
+}
+model Product {
+ id String @id @default(cuid())
+ slug String @unique
+ name String
+ description String
+ nameRu String?
+ nameRo String?
+ nameEn String?
+ descriptionRu String?
+ descriptionRo String?
+ descriptionEn String?
+ price Int
+ comparePrice Int?
+ badge String?
+ material String
+ dimensions String
+ brand String @default("GPM")
+ categoryId String
+ category Category @relation(fields:[categoryId], references:[id])
+ categories Category[] @relation("ProductCategories")
+ featured Boolean @default(false)
+ active Boolean @default(true)
+ createdAt DateTime @default(now())
+ images ProductImage[]
+ variants ProductVariant[]
+ reviews Review[]
+ wishlists Wishlist[]
+ @@index([categoryId, active])
+ @@index([featured, createdAt])
+ materialRu String?
+ materialRo String?
+ materialEn String?
+ dimensionsRu String?
+ dimensionsRo String?
+ dimensionsEn String?
+}
+model ProductImage {
+ id String @id @default(cuid())
+ productId String
+ product Product @relation(fields:[productId],references:[id],onDelete:Cascade)
+ url String
+ alt String
+ position Int @default(0)
+ @@index([productId])
+ altRu String?
+ altRo String?
+ altEn String?
+}
+model ProductVariant {
+ id String @id @default(cuid())
+ productId String
+ product Product @relation(fields:[productId],references:[id],onDelete:Cascade)
+ color String
+ hex String
+ secondHex String?
+ size String
+ sku String @unique
+ imageUrl String?
+ gallery Json?
+ inventory Inventory?
+ cartItems CartItem[]
+ orderItems OrderItem[]
+ @@unique([productId,color,size])
+ colorRu String?
+ colorRo String?
+ colorEn String?
+ sizeRu String?
+ sizeRo String?
+ sizeEn String?
+}
+model Inventory {
+ id String @id @default(cuid())
+ variantId String @unique
+ variant ProductVariant @relation(fields:[variantId],references:[id],onDelete:Cascade)
+ quantity Int @default(0)
+}
+model Cart {
+ id String @id
+ items CartItem[]
+ updatedAt DateTime @updatedAt
+}
+model CartItem {
+ id String @id @default(cuid())
+ cartId String
+ cart Cart @relation(fields:[cartId],references:[id],onDelete:Cascade)
+ variantId String
+ variant ProductVariant @relation(fields:[variantId],references:[id])
+ quantity Int
+ @@unique([cartId,variantId])
+}
+model Address {
+ id String @id @default(cuid())
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ name String
+ line1 String
+ city String
+ postalCode String
+ country String
+ phone String
+ @@index([userId])
+}
+model Order {
+ id String @id @default(cuid())
+ number String @unique
+ userId String?
+ user User? @relation(fields:[userId],references:[id])
+ email String
+ name String
+ phone String
+ address Json
+ status String @default("PLACED")
+ subtotal Int
+ shipping Int
+ discount Int
+ total Int
+ currency String @default("MDL")
+ delivery String
+ coupon String?
+ createdAt DateTime @default(now())
+ tracking String?
+ idempotencyKey String @unique
+ items OrderItem[]
+ payment Payment?
+ @@index([userId,createdAt])
+ @@index([status,createdAt])
+}
+model OrderItem {
+ id String @id @default(cuid())
+ orderId String
+ order Order @relation(fields:[orderId],references:[id],onDelete:Cascade)
+ variantId String
+ variant ProductVariant @relation(fields:[variantId],references:[id])
+ name String
+ image String
+ price Int
+ quantity Int
+}
+model Payment {
+ id String @id @default(cuid())
+ orderId String @unique
+ order Order @relation(fields:[orderId],references:[id],onDelete:Cascade)
+ provider String
+ status String @default("PENDING")
+ reference String? @unique
+ refundReference String? @unique
+ amount Int
+}
+model Discount {
+ id String @id @default(cuid())
+ code String @unique
+ percent Int
+ active Boolean @default(true)
+ expiresAt DateTime?
+ minimum Int @default(0)
+ maxUses Int @default(1000)
+ uses Int @default(0)
+}
+model Review {
+ id String @id @default(cuid())
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ productId String
+ product Product @relation(fields:[productId],references:[id],onDelete:Cascade)
+ rating Int
+ body String
+ createdAt DateTime @default(now())
+ @@unique([userId,productId])
+ moderation String @default("PENDING")
+}
+model Wishlist {
+ id String @id @default(cuid())
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ productId String
+ product Product @relation(fields:[productId],references:[id],onDelete:Cascade)
+ @@unique([userId,productId])
+}
+model ContactMessage {
+ id String @id @default(cuid())
+ name String
+ email String
+ phone String?
+ subject String
+ message String
+ resolved Boolean @default(false)
+ createdAt DateTime @default(now())
+}
+model Newsletter {
+ id String @id @default(cuid())
+ email String @unique
+ createdAt DateTime @default(now())
+}
+model Banner {
+ id String @id @default(cuid())
+ title String
+ text String
+ href String
+ active Boolean @default(true)
+}
+model RateLimit {
+ key String @id
+ count Int
+ resetAt DateTime
+}
+model StoreSetting {
+ key String @id
+ value Json
+}

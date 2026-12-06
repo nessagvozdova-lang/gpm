@@ -1,0 +1,3 @@
+ALTER TABLE "Category" ADD COLUMN "nameRu" TEXT;
+ALTER TABLE "Category" ADD COLUMN "nameRo" TEXT;
+ALTER TABLE "Category" ADD COLUMN "nameEn" TEXT;

@@ -1,10 +1,30 @@
 node_modules/
 .next/
 .env
+.env.local
+prisma/*.db*
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+.dev/
+
+# Generated QA evidence (logs, browser traces and screenshots)
+qa/evidence/
+
+.qa/
+
+.data/
+
+# Cloudflare output, credentials and private deployment snapshots
+.open-next/
+.wrangler/
+.generated/
 .env.*
 !.env.example
-*.log
-.DS_Store
-coverage/
-*.tsbuildinfo
-*.zip
+!.env.production.example
+!.env.cloudflare.example
+!.env.migration.example
+.dev.vars*
+!.dev.vars.example
+

@@ -1,0 +1,16 @@
+CREATE TRIGGER "Inventory_check_insert" BEFORE INSERT ON "Inventory" WHEN NEW."quantity" < 0 BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "Inventory_check_update" BEFORE UPDATE ON "Inventory" WHEN NEW."quantity" < 0 BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "CartItem_check_insert" BEFORE INSERT ON "CartItem" WHEN NEW."quantity" < 1 OR NEW."quantity" > 20 BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "CartItem_check_update" BEFORE UPDATE ON "CartItem" WHEN NEW."quantity" < 1 OR NEW."quantity" > 20 BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "Product_check_insert" BEFORE INSERT ON "Product" WHEN NEW."price" < 1 OR (NEW."comparePrice" IS NOT NULL AND NEW."comparePrice" < NEW."price") BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "Product_check_update" BEFORE UPDATE ON "Product" WHEN NEW."price" < 1 OR (NEW."comparePrice" IS NOT NULL AND NEW."comparePrice" < NEW."price") BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "Order_check_insert" BEFORE INSERT ON "Order" WHEN NEW."subtotal" < 0 OR NEW."shipping" < 0 OR NEW."discount" < 0 OR NEW."discount" > NEW."subtotal" OR NEW."total" <> NEW."subtotal" + NEW."shipping" - NEW."discount" BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "Order_check_update" BEFORE UPDATE ON "Order" WHEN NEW."subtotal" < 0 OR NEW."shipping" < 0 OR NEW."discount" < 0 OR NEW."discount" > NEW."subtotal" OR NEW."total" <> NEW."subtotal" + NEW."shipping" - NEW."discount" BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "OrderItem_check_insert" BEFORE INSERT ON "OrderItem" WHEN NEW."quantity" < 1 OR NEW."price" < 1 BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "OrderItem_check_update" BEFORE UPDATE ON "OrderItem" WHEN NEW."quantity" < 1 OR NEW."price" < 1 BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "Discount_check_insert" BEFORE INSERT ON "Discount" WHEN NEW."percent" < 1 OR NEW."percent" > 90 OR NEW."minimum" < 0 OR NEW."uses" < 0 OR NEW."uses" > NEW."maxUses" OR NEW."maxUses" < 1 BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "Discount_check_update" BEFORE UPDATE ON "Discount" WHEN NEW."percent" < 1 OR NEW."percent" > 90 OR NEW."minimum" < 0 OR NEW."uses" < 0 OR NEW."uses" > NEW."maxUses" OR NEW."maxUses" < 1 BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "Review_check_insert" BEFORE INSERT ON "Review" WHEN NEW."rating" < 1 OR NEW."rating" > 5 BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "Review_check_update" BEFORE UPDATE ON "Review" WHEN NEW."rating" < 1 OR NEW."rating" > 5 BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "User_check_insert" BEFORE INSERT ON "User" WHEN NEW."role" NOT IN ('CUSTOMER','ADMIN') BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
+CREATE TRIGGER "User_check_update" BEFORE UPDATE ON "User" WHEN NEW."role" NOT IN ('CUSTOMER','ADMIN') BEGIN SELECT RAISE(ABORT, 'GPM data integrity constraint'); END;
